@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReadHarbor — your articles, your file, no account</title><meta name="description" content="Local-first read-it-later desktop app and PWA. Save, extract, highlight, listen and export — no account, no server.">
+<meta property="og:title" content="ReadHarbor"><meta property="og:description" content="A calm harbor for everything you meant to read. Local-first, offline, yours."><meta property="og:image" content="assets/social-preview.png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e4d64">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<div id="app">
+<aside id="sidebar" aria-label="Library navigation">
+ <div class="brand"><img src="assets/logo.svg" alt="" width="38" height="38"><div><strong>ReadHarbor</strong><span>local-first reading</span></div></div>
+ <button class="primary big" id="addBtn">+ Save article</button>
+ <nav id="filters" aria-label="Filters"></nav>
+ <h3>Tags</h3><div id="tagList" class="chips"></div>
+ <h3>Collections</h3><div id="colList" class="chips"></div>
+ <div class="sidefoot"><button id="statsBtn">Stats</button><button id="settingsBtn">Settings</button><button id="helpBtn">Shortcuts ?</button></div>
+ <p class="privacy">No account. No server.<br>Your library lives on this device.</p>
+</aside>
+<main id="listPane">
+ <header class="topbar"><button id="menuBtn" aria-label="Open navigation">☰</button><div class="search"><input id="search" type="search" placeholder="Search title, text, tags, notes…" aria-label="Search library"></div>
+ <select id="sort" aria-label="Sort articles"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option><option value="longest">Longest</option><option value="shortest">Shortest</option><option value="progress">Progress</option></select></header>
+ <div id="bulkBar" hidden><span id="bulkCount"></span><button data-bulk="archive">Archive</button><button data-bulk="favorite">Favorite</button><button data-bulk="queue">Queue</button><button data-bulk="delete">Delete</button><button id="bulkClear">Clear</button></div>
+ <section id="statsView" hidden></section>
+ <div id="articleList" role="list" aria-label="Articles"></div>
+</main>
+<section id="readerPane" aria-label="Reader">
+ <div id="readerEmpty" class="empty"><img src="assets/logo.svg" alt="" width="72"><h2>A calm harbor for your reading</h2><p>Pick an article, or save a URL. Everything works offline after the first load.</p><button class="primary" id="emptyAdd">Save your first article</button></div>
+ <article id="reader" hidden>
+  <div class="readerTools">
+   <button id="backBtn">← Library</button>
+   <div class="toolgroup" aria-label="Typography">
+    <button id="fontDown" aria-label="Smaller text">A−</button><button id="fontUp" aria-label="Larger text">A+</button>
+    <select id="fontFamily" aria-label="Font family"><option value="serif">Serif</option><option value="sans">Sans</option><option value="mono">Mono</option></select>
+    <select id="lineHeight" aria-label="Line height"><option value="1.5">Compact</option><option value="1.75" selected>Comfortable</option><option value="2">Airy</option></select>
+    <select id="widthSel" aria-label="Reading width"><option value="620">Narrow</option><option value="720" selected>Medium</option><option value="860">Wide</option></select>
+    <select id="themeSel" aria-label="Reader theme"><option value="light">Light</option><option value="sepia">Sepia</option><option value="dark">Dark</option></select>
+   </div>
+   <div class="toolgroup"><button id="ttsBtn">▶ Listen</button><select id="ttsRate" aria-label="Speech rate"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+   <button id="favBtn" aria-label="Toggle favorite">☆</button><button id="archBtn">Archive</button><button id="queueBtn">Up next</button></div>
+  </div>
+  <div class="progressWrap"><div id="progressBar"></div></div>
+  <div id="readerScroll"><div id="readerInner">
+   <p id="rMeta" class="meta"></p><h1 id="rTitle"></h1><img id="rHero" alt="" hidden>
+   <div id="rBody"></div>
+   <section class="panel"><h3>Highlights</h3><p class="hint">Select any text in the article, then press Highlight.</p><button id="hlBtn" class="primary">Highlight selection</button><ul id="hlList"></ul></section>
+   <section class="panel"><h3>Notes</h3><textarea id="notes" rows="4" placeholder="Your notes on this article…" aria-label="Article notes"></textarea></section>
+   <section class="panel"><h3>Organize &amp; export</h3>
+    <label>Tags (comma separated)<input id="editTags"></label><label>Collection<input id="editCol" placeholder="e.g. Research"></label>
+    <div class="row"><button id="saveMeta">Save tags</button><button id="expMd">Export Markdown</button><button id="expHtml">Export HTML</button><button id="delBtn" class="danger">Delete</button></div>
+   </section>
+  </div></div>
+ </article>
+</section>
+</div>
+<dialog id="addDialog"><form method="dialog" id="addForm">
+ <h2>Save to ReadHarbor</h2>
+ <label>Article URL<input id="urlInput" type="url" placeholder="https://example.com/great-article"></label>
+ <button type="button" id="fetchBtn" class="primary big">Fetch &amp; extract</button>
+ <p class="hint" id="fetchHint">Some sites block browser fetching (CORS). If that happens, paste the text below — extraction still runs locally.</p>
+ <label>Or paste text / Markdown / HTML<textarea id="pasteInput" rows="7" placeholder="# Title&#10;&#10;Paste the article here…"></textarea></label>
+ <button type="button" id="pasteBtn">Save pasted article</button>
+ <hr><h3>Import &amp; backup</h3>
+ <label class="fileBtn">Import Pocket / Instapaper CSV<input id="csvInput" type="file" accept=".csv" hidden></label>
+ <label class="fileBtn">Restore backup JSON<input id="restoreInput" type="file" accept=".json" hidden></label>
+ <div class="row"><button type="button" id="backupBtn">Download backup</button><button type="button" id="exportJson">Library JSON</button><button type="button" id="exportCsv">Library CSV</button><button type="button" id="exportHl">Highlights</button></div>
+ <div class="row end"><button value="cancel">Close</button></div>
+</form></dialog>
+<dialog id="settingsDialog"><form method="dialog"><h2>Settings</h2>
+ <label>Default theme<select id="setTheme"><option value="light">Light</option><option value="sepia">Sepia</option><option value="dark">Dark</option></select></label>
+ <label>Default font size<input id="setFont" type="range" min="15" max="24" step="1"></label>
+ <label class="check"><input type="checkbox" id="setAutoArchive"> Auto-archive when I finish an article</label>
+ <label class="check"><input type="checkbox" id="setDarkUi"> Dark app interface</label>
+ <div class="row end"><button id="resetDemo" type="button">Reset demo library</button><button value="cancel">Done</button></div>
+</form></dialog>
+<dialog id="helpDialog"><form method="dialog"><h2>Keyboard shortcuts</h2><table>
+<tr><td><kbd>j</kbd>/<kbd>k</kbd></td><td>Next / previous article</td></tr><tr><td><kbd>o</kbd> or <kbd>Enter</kbd></td><td>Open selected</td></tr>
+<tr><td><kbd>a</kbd></td><td>Archive</td></tr><tr><td><kbd>f</kbd></td><td>Favorite</td></tr><tr><td><kbd>q</kbd></td><td>Queue up next</td></tr>
+<tr><td><kbd>n</kbd></td><td>Save new article</td></tr><tr><td><kbd>/</kbd></td><td>Search</td></tr><tr><td><kbd>?</kbd></td><td>This help</td></tr></table>
+<div class="row end"><button value="cancel">Close</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="core.js"></script><script src="app.js"></script>
+</body></html>

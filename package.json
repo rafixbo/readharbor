@@ -1,5 +1,63 @@
-{"name":"readharbor","version":"1.0.0","description":"Local-first read-it-later desktop app and PWA. No account, no server.","main":"electron/main.js","license":"MIT","author":"rafixbo","homepage":"https://rafixbo.github.io/readharbor/","repository":{"type":"git","url":"https://github.com/rafixbo/readharbor.git"},
-"scripts":{"start":"electron .","test":"node --test tests/*.test.js","lint":"node scripts/lint.js","serve":"node scripts/serve.js","dist":"electron-builder"},
-"devDependencies":{"electron":"^33.2.0","electron-builder":"^24.13.3"},
-"build":{"appId":"io.github.rafixbo.readharbor","productName":"ReadHarbor","files":["index.html","styles.css","app.js","core.js","manifest.json","sw.js","assets/**","electron/**","package.json"],
-"win":{"target":["nsis","portable"]},"mac":{"target":["dmg","zip"],"category":"public.app-category.productivity"},"linux":{"target":["AppImage","deb"],"category":"Office"}}}
+{
+  "name": "readharbor",
+  "version": "1.0.0",
+  "description": "Local-first read-it-later desktop app and PWA. No account, no server.",
+  "main": "electron/main.js",
+  "license": "MIT",
+  "author": {
+    "name": "rafixbo",
+    "email": "87462837+rafixbo@users.noreply.github.com"
+  },
+  "homepage": "https://rafixbo.github.io/readharbor/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rafixbo/readharbor.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "lint": "node scripts/lint.js",
+    "serve": "node scripts/serve.js",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "io.github.rafixbo.readharbor",
+    "productName": "ReadHarbor",
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "core.js",
+      "manifest.json",
+      "sw.js",
+      "assets/**",
+      "electron/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "maintainer": "rafixbo <87462837+rafixbo@users.noreply.github.com>"
+    }
+  }
+}
